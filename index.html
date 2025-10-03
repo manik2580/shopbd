@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShopManager Pro - Professional Shop Management System</title>
+    <title>Alfaa X</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -14,7 +14,7 @@
         <div class="header-left">
             <div class="logo">
                 <i class="fas fa-store" aria-hidden="true"></i>
-                <span>ShopManager Pro</span>
+                <span>Alfaa X</span>
             </div>
         </div>
         <div class="header-right">
@@ -53,11 +53,6 @@
                     <i class="fas fa-boxes"></i>
                     <span>Inventory</span>
                 </li>
-                <!-- Added Customers navigation item -->
-                <li class="nav-item" data-section="customers">
-                    <i class="fas fa-users"></i>
-                    <span>Customers</span>
-                </li>
                 <li class="nav-item" data-section="statements">
                     <i class="fas fa-chart-line"></i>
                     <span>Statements</span>
@@ -89,7 +84,7 @@
                     </div>
                     <div class="card">
                         <div class="card-icon">
-                            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                            <i class="fas fa-shopping-cart"></i>
                         </div>
                         <div class="card-content">
                             <h3>Total Transactions</h3>
@@ -98,7 +93,7 @@
                     </div>
                     <div class="card">
                         <div class="card-icon">
-                            <i class="fas fa-chart-line" aria-hidden="true"></i>
+                            <i class="fas fa-chart-line"></i>
                         </div>
                         <div class="card-content">
                             <h3>Today's Profit</h3>
@@ -203,35 +198,6 @@
                             </div>
                             <div class="received-amount-section">
                                 <h4>Payment Details</h4>
-                                <!-- Added Payment Type dropdown -->
-                                <div class="form-group">
-                                    <label for="paymentType" class="received-label">Payment Type:</label>
-                                    <select id="paymentType" class="enhanced-input">
-                                        <option value="cash">Cash</option>
-                                        <option value="card">Card</option>
-                                        <option value="due">Due</option>
-                                    </select>
-                                </div>
-                                
-                                <!-- Card details section (hidden by default) -->
-                                <div id="cardDetailsSection" class="form-group" style="display: none;">
-                                    <label for="cardLastFour" class="received-label">Last 4 digits:</label>
-                                    <input type="text" id="cardLastFour" class="enhanced-input" placeholder="1234" maxlength="4" pattern="[0-9]{4}">
-                                </div>
-                                
-                                <!-- Customer selection section (hidden by default) -->
-                                <div id="customerSelectionSection" class="form-group" style="display: none;">
-                                    <label for="customerSearchPOS" class="received-label">Select Customer:</label>
-                                    <div class="customer-search-container">
-                                        <input type="text" id="customerSearchPOS" class="enhanced-input" placeholder="Search by name or phone...">
-                                        <div id="customerSuggestionsPOS" class="suggestions-enhanced" style="display: none;"></div>
-                                    </div>
-                                    <div id="selectedCustomerPOS" class="selected-customer" style="display: none;">
-                                        <span id="selectedCustomerName"></span>
-                                        <button type="button" id="clearSelectedCustomer" class="btn-clear">×</button>
-                                    </div>
-                                </div>
-                                
                                 <div class="form-group">
                                     <label for="receivedAmount" class="received-label">Received Amount:</label>
                                     <div class="received-input-container">
@@ -398,82 +364,6 @@
                 </div>
             </section>
 
-            <!-- Added Customers Section -->
-            <section id="customers" class="section">
-                <div class="section-header">
-                    <h1>Customer Management</h1>
-                    <p>Manage customers and track due payments</p>
-                </div>
-                
-                <div class="customers-container">
-                    <!-- Customer Form -->
-                    <div class="customer-form-section">
-                        <h3>Add New Customer</h3>
-                        <form id="customerForm" class="customer-form">
-                            <div class="form-row-enhanced">
-                                <div class="form-group-enhanced">
-                                    <label for="customerName" class="enhanced-label">
-                                        <i class="fas fa-user"></i> Name: <span class="required">*</span>
-                                    </label>
-                                    <input type="text" id="customerName" class="enhanced-input" placeholder="Enter customer name" required>
-                                </div>
-                                <div class="form-group-enhanced">
-                                    <label for="customerPhone" class="enhanced-label">
-                                        <i class="fas fa-phone"></i> Phone: <span class="required">*</span>
-                                    </label>
-                                    <input type="tel" id="customerPhone" class="enhanced-input" placeholder="Enter phone number" required>
-                                </div>
-                            </div>
-                            <div class="form-row-enhanced">
-                                <div class="form-group-enhanced">
-                                    <label for="customerEmail" class="enhanced-label">
-                                        <i class="fas fa-envelope"></i> Email:
-                                    </label>
-                                    <input type="email" id="customerEmail" class="enhanced-input" placeholder="Enter email address">
-                                </div>
-                                <div class="form-group-enhanced">
-                                    <label for="customerAddress" class="enhanced-label">
-                                        <i class="fas fa-map-marker-alt"></i> Address:
-                                    </label>
-                                    <input type="text" id="customerAddress" class="enhanced-input" placeholder="Enter address">
-                                </div>
-                            </div>
-                            <div class="form-actions">
-                                <button type="submit" class="btn btn-primary btn-large">
-                                    <i class="fas fa-plus"></i> Add Customer
-                                </button>
-                                <button type="button" id="clearCustomerForm" class="btn btn-secondary">
-                                    <i class="fas fa-times"></i> Clear
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <!-- Customers List -->
-                    <div class="customers-list-section">
-                        <h3>Customers List</h3>
-                        <div class="customers-controls">
-                            <input type="text" id="customerSearch" placeholder="Search customers by name or phone..." class="search-input-large">
-                        </div>
-                        <div class="customers-table-container">
-                            <table id="customersTable">
-                                <thead>
-                                    <tr>
-                                        <th>Name</th>
-                                        <th>Phone</th>
-                                        <th>Email</th>
-                                        <th>Address</th>
-                                        <th>Due Balance</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             <!-- Statements Section -->
             <section id="statements" class="section">
                 <div class="section-header">
@@ -491,7 +381,8 @@
                 <div id="daily-sales" class="tab-content active">
                     <h3>Daily Sales Statement - <span id="dailySalesDate"></span></h3>
                     <div class="statement-actions">
-                        <button id="printDailySales" class="btn btn-secondary" onclick="window.shopManager.printStatement('daily-sales')">Print</button>
+                        <!-- CHANGE: Removed inline onclick handler to prevent double execution -->
+                        <button id="printDailySales" class="btn btn-secondary">Print</button>
                         <button id="exportDailySales" class="btn btn-secondary">Export CSV</button>
                     </div>
                     <table id="dailySalesTable">
@@ -531,7 +422,8 @@
                         <button id="generateSalesRange" class="btn btn-primary">Generate Report</button>
                     </div>
                     <div class="statement-actions">
-                        <button id="printRangeSales" class="btn btn-secondary" onclick="window.shopManager.printStatement('range-sales')">Print</button>
+                        <!-- CHANGE: Removed inline onclick handler to prevent double execution -->
+                        <button id="printRangeSales" class="btn btn-secondary">Print</button>
                         <button id="exportRangeSales" class="btn btn-secondary">Export CSV</button>
                     </div>
                     <table id="rangeSalesTable">
@@ -565,7 +457,8 @@
                 <div id="daily-procurement" class="tab-content">
                     <h3>Daily Procurement Statement - <span id="dailyProcurementDate"></span></h3>
                     <div class="statement-actions">
-                        <button id="printDailyProcurement" class="btn btn-secondary" onclick="window.shopManager.printStatement('daily-procurement')">Print</button>
+                        <!-- CHANGE: Removed inline onclick handler to prevent double execution -->
+                        <button id="printDailyProcurement" class="btn btn-secondary">Print</button>
                         <button id="exportDailyProcurement" class="btn btn-secondary">Export CSV</button>
                     </div>
                     <table id="dailyProcurementTable">
@@ -600,7 +493,8 @@
                         <button id="generateProcurementRange" class="btn btn-primary">Generate Report</button>
                     </div>
                     <div class="statement-actions">
-                        <button id="printRangeProcurement" class="btn btn-secondary" onclick="window.shopManager.printStatement('range-procurement')">Print</button>
+                        <!-- CHANGE: Removed inline onclick handler to prevent double execution -->
+                        <button id="printRangeProcurement" class="btn btn-secondary">Print</button>
                         <button id="exportRangeProcurement" class="btn btn-secondary">Export CSV</button>
                     </div>
                     <table id="rangeProcurementTable">
@@ -803,24 +697,21 @@
                 <div class="confirmation-input">
                     <label for="confirmText">Type <strong>CONFIRM</strong> to proceed:</label>
                     <input type="text" id="confirmText" placeholder="Type CONFIRM here" autocomplete="off">
-                    <div id="confirmError" class="error-message" style="display: none;">Please type CONFIRM to proceed.</div>
+                    <div id="confirmError" class="error-message" style="display: none;">
+                        Please type "CONFIRM" exactly as shown above.
+                    </div>
                 </div>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmReset" class="btn btn-danger" disabled>Reset All Data</button>
+                <button id="cancelReset" class="btn btn-secondary">Cancel</button>
             </div>
         </div>
     </div>
 
-    <!-- CHANGE: Fixed script loading order and initialization -->
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
     <script src="app.js"></script>
-    <script>
-        // Initialize the shop manager when DOM is fully loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            try {
-                window.shopManager = new ShopManager();
-                console.log('ShopManager initialized successfully');
-            } catch (error) {
-                console.error('Error initializing ShopManager:', error);
-            }
-        });
-    </script>
 </body>
 </html>

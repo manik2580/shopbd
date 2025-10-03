@@ -25,13 +25,6 @@
   --warning: #f59e0b;
   --shadow: rgba(0, 0, 0, 0.1);
   --shadow-hover: rgba(0, 0, 0, 0.15);
-  --card-bg: #f1f5f9;
-  --border-color: #e2e8f0;
-  --header-bg: #f8fafc;
-  --primary-color: #3b82f6;
-  --danger-color: #ef4444;
-  --success-color: #10b981;
-  --warning-color: #f59e0b;
 }
 
 /* Dark mode colors */
@@ -51,13 +44,6 @@
   --warning: #fbbf24;
   --shadow: rgba(0, 0, 0, 0.3);
   --shadow-hover: rgba(0, 0, 0, 0.4);
-  --card-bg: #334155;
-  --border-color: #475569;
-  --header-bg: #1e40af;
-  --primary-color: #60a5fa;
-  --danger-color: #f87171;
-  --success-color: #34d399;
-  --warning-color: #fbbf24;
 }
 
 body {
@@ -1632,221 +1618,102 @@ tr:hover {
   color: var(--text-primary);
 }
 
-/* Customer Management Styles */
-.customers-container {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 2rem;
-  margin-top: 1rem;
-}
-
-.customer-form-section,
-.customers-list-section {
-  background: var(--card-bg);
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: var(--shadow);
-}
-
-.customer-form {
+/* Added smart toast notification styles */
+#toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 10px;
 }
 
-.customers-controls {
-  margin-bottom: 1rem;
-}
-
-.customers-table-container {
-  overflow-x: auto;
+.toast {
+  background: white;
+  color: #334155;
+  padding: 1rem 1.5rem;
   border-radius: 8px;
-  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 300px;
+  max-width: 500px;
+  opacity: 0;
+  transform: translateX(400px);
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-left: 4px solid #10b981;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-#customersTable {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--card-bg);
+.toast.show {
+  opacity: 1;
+  transform: translateX(0);
 }
 
-#customersTable th,
-#customersTable td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid var(--border-color);
+.toast.success {
+  border-left-color: #10b981;
+  background: #f0fdf4;
+  color: #166534;
 }
 
-#customersTable th {
-  background: var(--header-bg);
-  font-weight: 600;
+.toast.error {
+  border-left-color: #ef4444;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.toast.warning {
+  border-left-color: #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.toast.info {
+  border-left-color: #3b82f6;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+/* Dark mode toast styles */
+[data-theme="dark"] .toast {
+  background: var(--bg-secondary);
   color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
-.due-balance {
-  font-weight: 600;
-  color: var(--danger-color);
+[data-theme="dark"] .toast.success {
+  background: #064e3b;
+  color: #6ee7b7;
 }
 
-.due-balance.zero {
-  color: var(--success-color);
+[data-theme="dark"] .toast.error {
+  background: #7f1d1d;
+  color: #fca5a5;
 }
 
-.customer-actions {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+[data-theme="dark"] .toast.warning {
+  background: #78350f;
+  color: #fcd34d;
 }
 
-.btn-small {
-  padding: 0.25rem 0.5rem;
-  font-size: 0.75rem;
-  border-radius: 4px;
+[data-theme="dark"] .toast.info {
+  background: #1e3a8a;
+  color: #93c5fd;
 }
 
-/* Customer Dues Modal Styles */
-.large-modal .modal-content {
-  max-width: 90vw;
-  width: 1000px;
-}
+/* Responsive toast styles */
+@media (max-width: 768px) {
+  #toast-container {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+  }
 
-.customer-info-section {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 2rem;
-  margin-bottom: 2rem;
-  padding: 1rem;
-  background: var(--bg-secondary);
-  border-radius: 8px;
-}
-
-.customer-basic-info h4 {
-  margin: 0 0 1rem 0;
-  color: var(--primary-color);
-  font-size: 1.25rem;
-}
-
-.customer-basic-info p {
-  margin: 0.5rem 0;
-  color: var(--text-secondary);
-}
-
-.balance-card {
-  text-align: center;
-  padding: 1rem;
-  background: var(--card-bg);
-  border-radius: 8px;
-  border: 2px solid var(--danger-color);
-}
-
-.balance-card h4 {
-  margin: 0 0 0.5rem 0;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.balance-amount {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--danger-color);
-}
-
-.dues-table-section {
-  margin-top: 2rem;
-}
-
-#customerDuesTable {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 1rem;
-}
-
-#customerDuesTable th,
-#customerDuesTable td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid var(--border-color);
-}
-
-#customerDuesTable th {
-  background: var(--header-bg);
-  font-weight: 600;
-}
-
-.status-paid {
-  color: var(--success-color);
-  font-weight: 600;
-}
-
-.status-partial {
-  color: var(--warning-color);
-  font-weight: 600;
-}
-
-.status-pending {
-  color: var(--danger-color);
-  font-weight: 600;
-}
-
-/* Payment Type Styles */
-#cardDetailsSection,
-#customerSelectionSection {
-  margin-top: 1rem;
-  padding: 1rem;
-  background: var(--bg-secondary);
-  border-radius: 8px;
-  border-left: 4px solid var(--primary-color);
-}
-
-.customer-search-container {
-  position: relative;
-}
-
-.selected-customer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.5rem;
-  background: var(--success-color);
-  color: white;
-  border-radius: 4px;
-  margin-top: 0.5rem;
-}
-
-.btn-clear {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 1.2rem;
-  cursor: pointer;
-  padding: 0;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.btn-clear:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-/* Payment Modal Styles */
-.payment-due-info {
-  background: var(--bg-secondary);
-  padding: 1rem;
-  border-radius: 8px;
-  margin-bottom: 1rem;
-}
-
-.payment-due-info p {
-  margin: 0.25rem 0;
-  color: var(--text-secondary);
-}
-
-.required {
-  color: var(--danger-color);
+  .toast {
+    min-width: auto;
+    width: 100%;
+  }
 }
